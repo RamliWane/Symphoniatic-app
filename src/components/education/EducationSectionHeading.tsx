@@ -18,13 +18,12 @@ export function EducationSectionHeading({
 }: EducationSectionHeadingProps) {
   return (
     <View className="mt-8 px-5">
-      <View className="flex-row items-center gap-2">
-        <View className="h-[2px] w-6 bg-coral" />
-        <Text className="text-[12px] font-bold tracking-[0.12em] text-coral">{label}</Text>
-      </View>
+      <Text className="font-sans-bold text-[12px] tracking-[0.14em] text-ink-secondary">
+        • {label}
+      </Text>
 
-      <View className="mt-1.5 flex-row items-center justify-between">
-        <Text numberOfLines={1} className="flex-1 pr-2 text-[21px] font-bold text-navy">
+      <View className="mt-2 flex-row items-end justify-between gap-4">
+        <Text numberOfLines={2} className="flex-1 font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
           {title}
         </Text>
 
@@ -33,9 +32,9 @@ export function EducationSectionHeading({
             accessibilityRole="button"
             onPress={onActionPress}
             hitSlop={8}
-            className="shrink-0 flex-row items-center gap-1 active:opacity-60">
-            <Text className="text-[13px] font-semibold text-navy">{actionLabel}</Text>
-            <Ionicons name="arrow-forward" size={13} color={colors.navy} />
+            className="min-h-11 shrink-0 flex-row items-center gap-1 active:opacity-60">
+            <Text className="font-sans-semibold text-[13px] text-ink">{actionLabel}</Text>
+            <Ionicons name="arrow-forward" size={14} color={colors.ink} />
           </Pressable>
         )}
       </View>

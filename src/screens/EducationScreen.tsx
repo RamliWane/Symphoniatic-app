@@ -1,4 +1,3 @@
-import type { Href } from 'expo-router';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, ScrollView, View } from 'react-native';
@@ -22,7 +21,7 @@ export default function EducationScreen() {
   const content = EDUCATION_CONTENT[activeCategory];
 
   const showComingSoon = (title: string) => {
-    Alert.alert(title, 'Materi lengkap akan segera tersedia di Concertora.');
+    Alert.alert(title, 'Materi lengkap akan segera tersedia di SymphoniaTic.');
   };
 
   const handlePressTopic = (topic: EducationTopic) => {
@@ -30,8 +29,8 @@ export default function EducationScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      <View className="bg-white" style={{ paddingTop: insets.top }}>
+    <View className="flex-1 bg-canvas">
+      <View className="bg-canvas" style={{ paddingTop: insets.top }}>
         <AppHeader
           onPressSearch={() => Alert.alert('Pencarian', 'Fitur pencarian akan segera tersedia.')}
           onPressNotifications={() => Alert.alert('Notifikasi', 'Belum ada notifikasi baru.')}
@@ -66,7 +65,7 @@ export default function EducationScreen() {
 
         <PopularEducationTopics topics={content.topics} onPressTopic={handlePressTopic} />
 
-        <EducationCTA onPress={() => router.push('/' as Href)} />
+        <EducationCTA onPress={() => router.push('/tickets')} />
       </ScrollView>
     </View>
   );

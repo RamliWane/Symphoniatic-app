@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
 
 import { colors } from '@/constants/colors';
+import { tabularNums } from '@/constants/typography';
 import { formatIDR } from '@/utils/format';
 
 interface ConcertPriceSectionProps {
@@ -11,10 +12,12 @@ interface ConcertPriceSectionProps {
 
 export function ConcertPriceSection({ priceFrom, onBuy }: ConcertPriceSectionProps) {
   return (
-    <View className="mt-6 flex-row items-end justify-between gap-4">
+    <View className="mt-5 flex-row items-center justify-between gap-3 border-t border-hairline pt-5">
       <View className="flex-1">
-        <Text className="text-[14px] text-muted">Mulai dari</Text>
-        <Text className="mt-0.5 text-[30px] font-bold leading-[36px] text-navy">
+        <Text className="font-sans-bold text-[10px] tracking-[0.12em] text-ink-secondary">
+          MULAI DARI
+        </Text>
+        <Text style={tabularNums} className="mt-1 font-display text-[28px] tracking-[-0.04em] text-ink">
           {formatIDR(priceFrom)}
         </Text>
       </View>
@@ -23,9 +26,9 @@ export function ConcertPriceSection({ priceFrom, onBuy }: ConcertPriceSectionPro
         accessibilityRole="button"
         accessibilityLabel="Beli tiket"
         onPress={onBuy}
-        className="h-[52px] flex-row items-center gap-2 rounded-full bg-coral px-5 active:opacity-90">
-        <Text className="text-[16px] font-semibold text-white">Beli Tiket</Text>
-        <Ionicons name="arrow-forward" size={18} color={colors.white} />
+        className="h-[52px] flex-row items-center gap-2 bg-accent px-5 active:bg-accent-hover">
+        <Text className="font-sans-semibold text-[15px] text-ink">Beli Tiket</Text>
+        <Ionicons name="arrow-forward" size={18} color={colors.ink} />
       </Pressable>
     </View>
   );

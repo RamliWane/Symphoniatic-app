@@ -12,26 +12,37 @@ interface ConcertLocationTabProps {
 }
 
 const LOCATION_ROWS: { icon: IoniconsName; label: string }[] = [
-  { icon: 'calendar-outline', label: 'Tanggal' },
-  { icon: 'time-outline', label: 'Waktu' },
-  { icon: 'location-outline', label: 'Venue' },
-  { icon: 'map-outline', label: 'Kota' },
+  { icon: 'calendar-outline', label: 'TANGGAL' },
+  { icon: 'time-outline', label: 'WAKTU' },
+  { icon: 'location-outline', label: 'VENUE' },
+  { icon: 'map-outline', label: 'KOTA' },
 ];
 
 export function ConcertLocationTab({ date, time, venue }: ConcertLocationTabProps) {
   const values = [date, time, venue.name, venue.city];
 
   return (
-    <View className="mt-9">
-      <Text className="text-[24px] font-bold text-navy">Lokasi & Jadwal</Text>
+    <View className="mt-8">
+      <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+        Lokasi &amp; Jadwal
+      </Text>
 
-      <View className="mt-4 gap-4 rounded-[24px] bg-surface p-5">
+      <View className="mt-4 border border-hairline bg-surface">
         {LOCATION_ROWS.map((row, index) => (
-          <View key={row.label} className="flex-row items-start gap-3">
-            <Ionicons name={row.icon} size={20} color={colors.navy} />
-            <View className="flex-1">
-              <Text className="text-[12px] text-muted">{row.label}</Text>
-              <Text className="mt-0.5 text-[16px] font-medium text-navy">{values[index]}</Text>
+          <View key={row.label}>
+            {index > 0 && <View className="ml-[64px] h-px bg-hairline" />}
+            <View className="flex-row items-start gap-3 p-4">
+              <View className="h-9 w-9 items-center justify-center border border-hairline bg-surface-muted">
+                <Ionicons name={row.icon} size={18} color={colors.ink} />
+              </View>
+              <View className="flex-1">
+                <Text className="font-sans-bold text-[10px] tracking-[0.12em] text-ink-secondary">
+                  {row.label}
+                </Text>
+                <Text className="mt-1 font-sans-semibold text-[15px] leading-5 text-ink">
+                  {values[index]}
+                </Text>
+              </View>
             </View>
           </View>
         ))}
@@ -46,16 +57,17 @@ interface ConcertCategoryTabProps {
 
 export function ConcertCategoryTab({ category }: ConcertCategoryTabProps) {
   return (
-    <View className="mt-9">
-      <Text className="text-[24px] font-bold text-navy">Kategori</Text>
-      <Text className="mt-4 text-[17px] leading-[27px] text-muted">
+    <View className="mt-8">
+      <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+        Kategori
+      </Text>
+      <Text className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
         Konser ini termasuk dalam kategori berikut:
       </Text>
 
-      <View className="mt-4 flex-row flex-wrap gap-2">
-        <View className="rounded-full bg-coral-soft px-4 py-2">
-          <Text className="text-[14px] font-semibold text-navy">{category}</Text>
-        </View>
+      <View className="mt-4 self-start flex-row items-center gap-2 border border-ink bg-accent px-4 py-2.5">
+        <Ionicons name="pricetag-outline" size={16} color={colors.ink} />
+        <Text className="font-sans-semibold text-[14px] text-ink">{category}</Text>
       </View>
     </View>
   );
@@ -67,14 +79,28 @@ interface ConcertFaqTabProps {
 
 export function ConcertFaqTab({ items }: ConcertFaqTabProps) {
   return (
-    <View className="mt-9">
-      <Text className="text-[24px] font-bold text-navy">FAQ</Text>
+    <View className="mt-8">
+      <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+        FAQ
+      </Text>
 
-      <View className="mt-4 gap-5">
-        {items.map((item) => (
+      <View className="mt-4 border border-hairline bg-surface">
+        {items.map((item, index) => (
           <View key={item.id}>
-            <Text className="text-[16px] font-semibold text-navy">{item.question}</Text>
-            <Text className="mt-1 text-[14px] leading-6 text-muted">{item.answer}</Text>
+            {index > 0 && <View className="h-px bg-hairline" />}
+            <View className="p-4">
+              <View className="flex-row items-start gap-3">
+                <Text className="font-mono text-[11px] text-ink-secondary">
+                  {String(index + 1).padStart(2, '0')}
+                </Text>
+                <Text className="flex-1 font-sans-semibold text-[15px] leading-5 text-ink">
+                  {item.question}
+                </Text>
+              </View>
+              <Text className="mt-2 pl-[26px] font-sans text-[14px] leading-[22px] text-ink-secondary">
+                {item.answer}
+              </Text>
+            </View>
           </View>
         ))}
       </View>

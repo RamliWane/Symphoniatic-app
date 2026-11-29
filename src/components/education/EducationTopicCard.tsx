@@ -15,19 +15,23 @@ export function EducationTopicCard({ topic, onPress }: EducationTopicCardProps) 
       accessibilityRole="button"
       accessibilityLabel={topic.title.replace(/\n/g, ' ')}
       onPress={onPress}
-      className="min-h-[184px] flex-1 flex-col justify-between rounded-[22px] bg-surface p-5 active:opacity-80">
-      <View className="flex-row gap-2.5">
-        <Ionicons name={topic.icon} size={32} color={colors.navy} />
-
-        <View className="flex-1">
-          <Text className="text-[17px] font-semibold leading-[22px] text-navy">{topic.title}</Text>
-          <Text className="mt-2 text-[13px] leading-[19px] text-muted">{topic.description}</Text>
+      className="min-h-[216px] flex-1 flex-col justify-between bg-surface p-4 active:bg-surface-muted">
+      <View>
+        <View className="h-10 w-10 items-center justify-center border border-hairline bg-surface-muted">
+          <Ionicons name={topic.icon} size={22} color={colors.ink} />
         </View>
+
+        <Text className="mt-4 font-sans-semibold text-[17px] leading-[22px] text-ink">
+          {topic.title}
+        </Text>
+        <Text className="mt-2 font-sans text-[13px] leading-[19px] text-ink-secondary">
+          {topic.description}
+        </Text>
       </View>
 
       <View className="mt-3 flex-row justify-end">
-        <View className="h-9 w-9 items-center justify-center rounded-full bg-navy">
-          <Ionicons name="arrow-forward" size={16} color={colors.white} />
+        <View className="h-11 w-11 items-center justify-center border border-ink bg-stage">
+          <Ionicons name="arrow-forward" size={16} color={colors.canvas} />
         </View>
       </View>
     </Pressable>

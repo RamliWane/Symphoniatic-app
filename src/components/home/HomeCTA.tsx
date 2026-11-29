@@ -1,37 +1,32 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+
+import { ActionButton } from '@/components/common/ActionButton';
 
 interface HomeCTAProps {
-  /** Wired to the concert list page once the route exists. */
   onPress?: () => void;
 }
 
 export function HomeCTA({ onPress }: HomeCTAProps) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      className="mx-5 mb-4 overflow-hidden rounded-2xl bg-navy p-5 active:opacity-90">
-      <DecorCircles />
+    <View className="relative mx-5 mb-4 overflow-hidden border border-ink bg-stage p-5">
+      <View className="absolute -right-10 -top-12 h-40 w-40 border border-canvas/10" />
+      <View className="absolute -bottom-16 right-12 h-32 w-32 border border-canvas/10" />
 
-      <Text className="text-[18px] font-bold text-white">Sudah siap menikmati pertunjukan?</Text>
-      <Text className="mt-1.5 text-[13px] leading-[19px] text-white/70">
+      <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-canvas">
+        Sudah siap menikmati pertunjukan?
+      </Text>
+      <Text className="mt-2 max-w-[90%] font-sans text-[13px] leading-[19px] text-canvas/70">
         Jelajahi konser berikutnya dan rasakan pengalaman musik secara langsung.
       </Text>
 
-      <View className="mt-4 self-start flex-row items-center gap-1.5 rounded-full bg-coral px-5 py-3">
-        <Text className="text-[14px] font-bold text-white">Jelajahi Konser</Text>
-        <Ionicons name="arrow-forward" size={14} color="#FFFFFF" />
+      <View className="mt-5 self-start">
+        <ActionButton
+          label="Jelajahi Konser"
+          variant="accent"
+          icon="arrow-forward"
+          onPress={onPress}
+        />
       </View>
-    </Pressable>
-  );
-}
-
-function DecorCircles() {
-  return (
-    <>
-      <View className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/5" />
-      <View className="absolute -bottom-12 right-10 h-24 w-24 rounded-full bg-white/5" />
-    </>
+    </View>
   );
 }

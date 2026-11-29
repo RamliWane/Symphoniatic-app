@@ -29,7 +29,7 @@ const DEFAULT_FAQ: ConcertFaqItem[] = [
     id: 'purchase',
     question: 'Apakah tiket bisa dibeli di lokasi?',
     answer:
-      'Tiket hanya tersedia secara online melalui aplikasi Concertora selama persediaan masih ada.',
+      'Tiket hanya tersedia secara online melalui aplikasi SymphoniaTic selama persediaan masih ada.',
   },
   {
     id: 'age',

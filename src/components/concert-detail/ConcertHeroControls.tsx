@@ -22,28 +22,30 @@ export function ConcertHeroControls({
         accessibilityRole="button"
         accessibilityLabel="Kembali"
         onPress={onBack}
-        className="h-12 w-12 items-center justify-center rounded-full bg-white active:opacity-80">
-        <Ionicons name="chevron-back" size={22} color={colors.navy} />
+        className="h-12 w-12 items-center justify-center border border-canvas bg-canvas active:opacity-70">
+        <Ionicons name="chevron-back" size={22} color={colors.ink} />
       </Pressable>
 
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-2.5">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Bagikan konser"
           onPress={onShare}
-          className="h-12 w-12 items-center justify-center rounded-full bg-white active:opacity-80">
-          <Ionicons name="share-social-outline" size={20} color={colors.navy} />
+          className="h-12 w-12 items-center justify-center border border-canvas/30 bg-stage/70 active:opacity-70">
+          <Ionicons name="share-social-outline" size={20} color={colors.canvas} />
         </Pressable>
 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={isFavorite ? 'Hapus dari favorit' : 'Tambahkan ke favorit'}
           onPress={onToggleFavorite}
-          className="h-12 w-12 items-center justify-center rounded-full bg-white active:opacity-80">
+          className={`h-12 w-12 items-center justify-center border active:opacity-70 ${
+            isFavorite ? 'border-accent bg-accent' : 'border-canvas/30 bg-stage/70'
+          }`}>
           <Ionicons
             name={isFavorite ? 'heart' : 'heart-outline'}
             size={21}
-            color={isFavorite ? colors.coral : colors.navy}
+            color={isFavorite ? colors.ink : colors.canvas}
           />
         </Pressable>
       </View>

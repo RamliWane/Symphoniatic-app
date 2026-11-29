@@ -1,4 +1,4 @@
-import { ProfileScreen } from '@/screens/PlaceholderScreens';
+import ProfileScreen from '@/screens/ProfileScreen';
 
 export default function ProfilePage() {
   return <ProfileScreen />;

@@ -97,8 +97,8 @@ export default function TicketsScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      <View className="bg-white" style={{ paddingTop: insets.top }}>
+    <View className="flex-1 bg-canvas">
+      <View className="bg-canvas" style={{ paddingTop: insets.top }}>
         <AppHeader
           onPressSearch={() => searchInputRef.current?.focus()}
           onPressNotifications={() => Alert.alert('Notifikasi', 'Belum ada notifikasi baru.')}
@@ -118,7 +118,7 @@ export default function TicketsScreen() {
           value={query}
           onChangeText={handleChangeQuery}
           onPressFilter={() =>
-            Alert.alert('Filter', 'Filter lanjutan akan segera tersedia di Concertora.')
+            Alert.alert('Filter', 'Filter lanjutan akan segera tersedia di SymphoniaTic.')
           }
         />
 
@@ -129,6 +129,7 @@ export default function TicketsScreen() {
 
         <View className="mt-8">
           <TicketSectionHeading
+            label="JADWAL"
             title="Konser Terdekat"
             actionLabel="Lihat Semua"
             onActionPress={() =>
@@ -166,16 +167,18 @@ export default function TicketsScreen() {
             )}
           </>
         ) : (
-          <View className="mx-5 mt-4 h-[160px] items-center justify-center gap-2 rounded-[24px] border border-dashed border-line bg-surface">
-            <Ionicons name="search-outline" size={26} color={colors.muted} />
-            <Text className="text-[13px] text-muted">Konser tidak ditemukan.</Text>
+          <View className="mx-5 mt-4 h-[160px] items-center justify-center gap-2 border border-dashed border-hairline bg-surface">
+            <Ionicons name="search-outline" size={26} color={colors.inkTertiary} />
+            <Text className="font-sans text-[13px] text-ink-secondary">
+              Konser tidak ditemukan.
+            </Text>
           </View>
         )}
 
         {recommendations.length > 0 && (
           <>
             <View className="mt-8">
-              <TicketSectionHeading title="Rekomendasi Untukmu" />
+              <TicketSectionHeading label="UNTUKMU" title="Rekomendasi Untukmu" />
             </View>
 
             <View className="mt-4 gap-3 px-5">

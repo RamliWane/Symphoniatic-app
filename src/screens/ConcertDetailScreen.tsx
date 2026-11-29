@@ -40,7 +40,7 @@ export default function ConcertDetailScreen({ concert }: ConcertDetailScreenProp
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `${concert.artist} — ${concert.tourName} · ${concert.date} · ${concert.venue.name}, ${concert.venue.city}`,
+        message: `${concert.artist} · ${concert.tourName} · ${concert.date} · ${concert.venue.name}, ${concert.venue.city}`,
       });
     } catch {
       // Share sheet was dismissed or is unavailable on this platform.
@@ -55,11 +55,11 @@ export default function ConcertDetailScreen({ concert }: ConcertDetailScreenProp
   };
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-canvas">
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 28 }}>
+        contentContainerStyle={{ paddingBottom: 32 }}>
         <ConcertHero
           concert={concert}
           isFavorite={isFavorite}
@@ -68,7 +68,7 @@ export default function ConcertDetailScreen({ concert }: ConcertDetailScreenProp
           onToggleFavorite={() => setIsFavorite((previous) => !previous)}
         />
 
-        <View className="px-6">
+        <View className="px-5">
           <ConcertOverview
             artist={concert.artist}
             tourName={concert.tourName}
@@ -82,7 +82,7 @@ export default function ConcertDetailScreen({ concert }: ConcertDetailScreenProp
 
         <ConcertDetailTabs activeTab={activeTab} onChange={setActiveTab} />
 
-        <View className="px-6">
+        <View className="px-5">
           {activeTab === 'about' && (
             <>
               <ConcertAbout

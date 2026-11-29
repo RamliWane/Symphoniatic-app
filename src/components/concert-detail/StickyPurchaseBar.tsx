@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '@/constants/colors';
+import { tabularNums } from '@/constants/typography';
 import { formatIDR } from '@/utils/format';
 
 interface StickyPurchaseBarProps {
@@ -14,13 +15,19 @@ export function StickyPurchaseBar({ priceFrom, onBuy }: StickyPurchaseBarProps) 
   const insets = useSafeAreaInsets();
 
   return (
-    <View className="bg-white px-4 pt-2" style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
-      <View className="flex-row items-center justify-between rounded-[28px] border border-line bg-white px-4 py-3 shadow-sm">
-        <View className="flex-row items-center gap-2.5">
-          <Ionicons name="ticket-outline" size={28} color={colors.navy} />
+    <View
+      className="border-t border-hairline bg-canvas px-4 pt-3"
+      style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
+      <View className="flex-row items-center justify-between gap-3">
+        <View className="flex-1 flex-row items-center gap-2.5">
+          <Ionicons name="ticket-outline" size={24} color={colors.ink} />
           <View>
-            <Text className="text-[12px] text-muted">Mulai dari</Text>
-            <Text className="text-[22px] font-bold text-navy">{formatIDR(priceFrom)}</Text>
+            <Text className="font-sans-bold text-[10px] tracking-[0.12em] text-ink-secondary">
+              MULAI DARI
+            </Text>
+            <Text style={tabularNums} className="font-display text-[20px] tracking-[-0.03em] text-ink">
+              {formatIDR(priceFrom)}
+            </Text>
           </View>
         </View>
 
@@ -28,9 +35,9 @@ export function StickyPurchaseBar({ priceFrom, onBuy }: StickyPurchaseBarProps) 
           accessibilityRole="button"
           accessibilityLabel="Beli tiket"
           onPress={onBuy}
-          className="h-[50px] flex-row items-center gap-1.5 rounded-full bg-navy px-4 active:opacity-90">
-          <Text className="text-[15px] font-semibold text-white">Beli Tiket</Text>
-          <Ionicons name="arrow-forward" size={16} color={colors.white} />
+          className="h-12 flex-row items-center gap-1.5 bg-accent px-4 active:bg-accent-hover">
+          <Text className="font-sans-semibold text-[14px] text-ink">Beli Tiket</Text>
+          <Ionicons name="arrow-forward" size={16} color={colors.ink} />
         </Pressable>
       </View>
     </View>

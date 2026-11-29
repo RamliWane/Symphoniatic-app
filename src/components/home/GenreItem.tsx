@@ -16,16 +16,14 @@ export function GenreItem({ genre, isActive, onPress }: GenreItemProps) {
       accessibilityRole="button"
       accessibilityState={{ selected: isActive }}
       onPress={() => onPress(genre)}
-      className={`flex-row items-center gap-2 rounded-2xl border px-4 py-2.5 active:opacity-80 ${
-        isActive ? 'border-navy bg-navy' : 'border-line bg-white'
+      className={`min-h-11 flex-row items-center gap-2 border px-4 py-2.5 active:opacity-80 ${
+        isActive ? 'border-ink bg-accent' : 'border-hairline bg-surface'
       }`}>
-      <Ionicons
-        name={genre.icon}
-        size={16}
-        color={isActive ? colors.white : colors.navy}
-      />
+      <Ionicons name={genre.icon} size={16} color={colors.ink} />
       <Text
-        className={`text-[13px] font-semibold ${isActive ? 'text-white' : 'text-navy'}`}
+        className={`font-sans-semibold text-[13px] ${
+          isActive ? 'text-ink' : 'text-ink-secondary'
+        }`}
         numberOfLines={1}>
         {genre.label}
       </Text>

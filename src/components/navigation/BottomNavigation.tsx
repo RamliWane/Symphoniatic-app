@@ -23,7 +23,7 @@ export function BottomNavigation() {
       <TabSlot />
       <TabList asChild>
         <View
-          className="flex-row border-t border-line bg-white px-2"
+          className="flex-row border-t border-hairline bg-canvas px-2"
           style={{ paddingBottom: insets.bottom }}>
           {TAB_ITEMS.map((item) => (
             <TabTrigger key={item.name} name={item.name} href={item.href as Href} asChild>

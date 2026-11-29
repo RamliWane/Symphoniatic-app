@@ -1,4 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Pressable, Text, View } from 'react-native';
+
+import { colors } from '@/constants/colors';
 
 interface SectionHeadingProps {
   label: string;
@@ -9,17 +12,24 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ label, title, actionLabel, onActionPress }: SectionHeadingProps) {
   return (
-    <View className="px-5 pb-3">
-      <Text className="text-[11px] font-bold tracking-[0.12em] text-coral">{label}</Text>
-      <View className="mt-1 flex-row items-center justify-between">
-        <Text className="text-[20px] font-bold text-navy">{title}</Text>
+    <View className="px-5 pb-4">
+      <Text className="font-sans-bold text-[12px] tracking-[0.14em] text-ink-secondary">
+        • {label}
+      </Text>
+
+      <View className="mt-2 flex-row items-end justify-between gap-4">
+        <Text className="flex-1 font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+          {title}
+        </Text>
+
         {actionLabel && (
           <Pressable
             accessibilityRole="button"
             onPress={onActionPress}
             hitSlop={8}
-            className="active:opacity-60">
-            <Text className="text-[13px] font-semibold text-muted">{actionLabel}</Text>
+            className="min-h-11 shrink-0 flex-row items-center gap-1.5 active:opacity-60">
+            <Text className="font-sans-semibold text-[13px] text-ink">{actionLabel}</Text>
+            <Ionicons name="arrow-forward" size={14} color={colors.ink} />
           </Pressable>
         )}
       </View>

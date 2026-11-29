@@ -8,12 +8,27 @@ interface ConcertOverviewProps {
 
 export function ConcertOverview({ artist, tourName, description }: ConcertOverviewProps) {
   return (
-    <View className="mt-6">
-      <Text className="text-[40px] font-bold leading-[46px] tracking-tight text-navy">{artist}</Text>
-      <Text className="mt-1 text-[32px] font-bold leading-[38px] tracking-tight text-navy">
+    <View className="mt-5">
+      <View className="flex-row items-center gap-2.5">
+        <View className="h-[2px] w-7 bg-ink" />
+        <Text className="font-sans-bold text-[12px] tracking-[0.14em] text-ink-secondary">
+          KONSER
+        </Text>
+      </View>
+
+      <Text className="mt-3 font-display text-[36px] leading-[40px] tracking-[-0.04em] text-ink">
+        {artist}
+      </Text>
+
+      <Text className="mt-1 font-display-bold text-[24px] leading-[28px] tracking-[-0.03em] text-ink-secondary">
         {tourName}
       </Text>
-      <Text className="mt-3 text-[20px] leading-[28px] text-muted">{description}</Text>
+
+      <Text className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
+        {description}
+      </Text>
+
+      <View className="mt-4 h-px bg-hairline" />
     </View>
   );
 }

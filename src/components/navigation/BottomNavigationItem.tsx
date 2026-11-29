@@ -29,17 +29,17 @@ export function BottomNavigationItem({
       accessibilityState={{ selected: isActive }}
       className="flex-1 active:opacity-70">
       <View className="w-full items-center pb-2 pt-2.5">
-        <Ionicons name={icon} size={24} color={isActive ? colors.navy : colors.muted} />
+        <Ionicons name={icon} size={24} color={isActive ? colors.ink : colors.inkTertiary} />
         <Text
           numberOfLines={1}
           className={`mt-1.5 text-[12px] leading-4 ${
-            isActive ? 'font-medium text-navy' : 'font-normal text-muted'
+            isActive ? 'font-sans-semibold text-ink' : 'font-sans text-ink-tertiary'
           }`}>
           {label}
         </Text>
         <View
-          className={`mt-2 h-[3px] w-[52px] rounded-full ${
-            isActive ? 'bg-coral' : 'bg-transparent'
+          className={`mt-2 h-[3px] w-[52px] ${
+            isActive ? 'bg-accent' : 'bg-transparent'
           }`}
         />
       </View>

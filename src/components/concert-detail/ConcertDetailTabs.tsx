@@ -16,7 +16,7 @@ interface ConcertDetailTabsProps {
 
 export function ConcertDetailTabs({ activeTab, onChange }: ConcertDetailTabsProps) {
   return (
-    <View className="mt-7 flex-row border-b border-line bg-white">
+    <View className="mx-5 mt-8 flex-row gap-px border border-hairline bg-hairline">
       {TABS.map((tab) => {
         const isActive = tab.id === activeTab;
 
@@ -26,16 +26,17 @@ export function ConcertDetailTabs({ activeTab, onChange }: ConcertDetailTabsProp
             accessibilityRole="tab"
             accessibilityState={{ selected: isActive }}
             onPress={() => onChange(tab.id)}
-            className="relative h-[62px] flex-1 items-center justify-center active:opacity-70">
+            className={`h-[56px] flex-1 items-center justify-center active:opacity-80 ${
+              isActive ? 'bg-accent' : 'bg-surface'
+            }`}>
             <Text
-              className={`text-[15px] ${
-                isActive ? 'font-semibold text-navy' : 'font-medium text-muted'
+              className={`text-[13px] ${
+                isActive
+                  ? 'font-sans-semibold text-ink'
+                  : 'font-sans text-ink-secondary'
               }`}>
               {tab.label}
             </Text>
-            {isActive && (
-              <View className="absolute bottom-0 left-[12%] right-[12%] h-[3px] rounded-full bg-coral" />
-            )}
           </Pressable>
         );
       })}

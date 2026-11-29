@@ -10,16 +10,16 @@ interface ConcertHighlightsProps {
 
 export function ConcertHighlights({ highlights }: ConcertHighlightsProps) {
   return (
-    <View className="mt-9">
-      <Text className="text-[22px] font-bold text-navy">Highlight Acara</Text>
+    <View className="mt-8">
+      <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+        Highlight Acara
+      </Text>
 
-      <View className="mt-4 flex-row gap-3">
+      <View className="mt-4 flex-row gap-px border border-hairline bg-hairline">
         {highlights.map((highlight) => (
-          <View
-            key={highlight.id}
-            className="flex-1 items-center gap-2.5 rounded-[20px] bg-surface p-4">
-            <Ionicons name={highlight.icon} size={28} color={colors.navy} />
-            <Text className="text-center text-[14px] font-medium leading-5 text-navy">
+          <View key={highlight.id} className="min-h-[124px] flex-1 justify-between bg-surface p-3.5">
+            <Ionicons name={highlight.icon} size={24} color={colors.ink} />
+            <Text className="mt-3 font-sans-semibold text-[13px] leading-[18px] text-ink">
               {highlight.label}
             </Text>
           </View>

@@ -16,8 +16,8 @@ export default function HomeScreen() {
   const router = useRouter();
 
   return (
-    <View className="flex-1 bg-white">
-      <View className="bg-white" style={{ paddingTop: insets.top }}>
+    <View className="flex-1 bg-canvas">
+      <View className="bg-canvas" style={{ paddingTop: insets.top }}>
         <AppHeader />
       </View>
 
@@ -25,7 +25,7 @@ export default function HomeScreen() {
         className="flex-1"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-        <HomeHero />
+        <HomeHero onPressExplore={() => router.push('/tickets')} />
 
         <HomeSearchBar />
 
@@ -40,7 +40,7 @@ export default function HomeScreen() {
 
         <GenreSection />
 
-        <HomeCTA />
+        <HomeCTA onPress={() => router.push('/tickets')} />
       </ScrollView>
     </View>
   );

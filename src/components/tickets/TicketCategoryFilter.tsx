@@ -38,12 +38,12 @@ export function TicketCategoryFilter({ activeCategory, onChange }: TicketCategor
             accessibilityState={{ selected: isActive }}
             accessibilityLabel={`Filter ${category.label}`}
             onPress={() => onChange(category.id)}
-            className={`h-10 items-center justify-center rounded-full px-4 active:opacity-80 ${
-              isActive ? 'bg-navy' : 'bg-surface'
+            className={`h-11 items-center justify-center border px-4 active:opacity-80 ${
+              isActive ? 'border-ink bg-accent' : 'border-hairline bg-surface'
             }`}>
             <Text
-              className={`text-[13px] font-semibold ${
-                isActive ? 'text-white' : 'text-muted'
+              className={`font-sans-semibold text-[13px] ${
+                isActive ? 'text-ink' : 'text-ink-secondary'
               }`}>
               {category.label}
             </Text>

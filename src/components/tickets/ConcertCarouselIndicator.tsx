@@ -11,7 +11,7 @@ export function ConcertCarouselIndicator({ count, activeIndex }: ConcertCarousel
       {Array.from({ length: count }).map((_, index) => (
         <View
           key={index}
-          className={`h-2 rounded-full ${index === activeIndex ? 'w-5 bg-coral' : 'w-2 bg-line'}`}
+          className={`h-2 ${index === activeIndex ? 'w-6 bg-accent' : 'w-2 bg-hairline'}`}
         />
       ))}
     </View>

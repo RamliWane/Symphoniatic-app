@@ -11,23 +11,31 @@ interface ConcertAboutProps {
 
 export function ConcertAbout({ description, expanded, onToggle }: ConcertAboutProps) {
   return (
-    <View className="mt-9">
-      <Text className="text-[26px] font-bold text-navy">Tentang Konser</Text>
+    <View className="mt-8">
+      <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+        Tentang Konser
+      </Text>
 
       <Text
         numberOfLines={expanded ? undefined : 4}
-        className="mt-4 text-[17px] leading-[27px] text-muted">
+        className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
         {description}
       </Text>
 
       <Pressable
         accessibilityRole="button"
         onPress={onToggle}
-        className="mt-3 flex-row items-center gap-2 self-start active:opacity-70">
-        <Text className="text-[16px] font-semibold text-navy">
+        className="mt-4 min-h-11 flex-row items-center gap-2.5 self-start active:opacity-70">
+        <Text className="font-sans-semibold text-[14px] text-ink">
           {expanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya'}
         </Text>
-        <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={18} color={colors.navy} />
+        <View className="h-8 w-8 items-center justify-center border border-ink">
+          <Ionicons
+            name={expanded ? 'chevron-up' : 'chevron-down'}
+            size={15}
+            color={colors.ink}
+          />
+        </View>
       </Pressable>
     </View>
   );

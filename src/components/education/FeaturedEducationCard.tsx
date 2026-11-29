@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image, Pressable, Text, View } from 'react-native';
 
+import { ChamferOverlay } from '@/components/common/ChamferOverlay';
 import { colors } from '@/constants/colors';
 import { EDUCATION_FEATURED_IMAGE } from '@/constants/images';
 import type { EducationArticle } from '@/types/education';
@@ -16,23 +17,27 @@ export function FeaturedEducationCard({ article, onPress }: FeaturedEducationCar
       accessibilityRole="button"
       accessibilityLabel={`Baca artikel ${article.title.replace(/\n/g, ' ')}`}
       onPress={onPress}
-      className="relative mx-5 mt-4 min-h-[310px] overflow-hidden rounded-[24px] bg-surface active:opacity-90">
+      className="relative mx-5 mt-4 min-h-[310px] overflow-hidden border border-hairline bg-surface active:bg-surface-muted">
       <FeaturedArtwork />
 
-      <View className="w-[72%] p-5">
-        <View className="self-start rounded-full bg-coral-soft px-3.5 py-1.5">
-          <Text className="text-[12px] font-semibold tracking-[0.06em] text-coral">
+      <View className="w-[68%] p-5">
+        <View className="self-start bg-accent px-3 py-1.5">
+          <Text className="font-sans-bold text-[11px] tracking-[0.06em] text-ink">
             {article.badge}
           </Text>
         </View>
 
-        <Text className="mt-3 text-[25px] font-bold leading-[31px] text-navy">{article.title}</Text>
+        <Text className="mt-3 font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+          {article.title}
+        </Text>
 
-        <Text className="mt-2.5 text-[17px] leading-[25px] text-muted">{article.description}</Text>
+        <Text className="mt-2.5 font-sans text-[16px] leading-6 text-ink-secondary">
+          {article.description}
+        </Text>
 
         <View className="mt-4 flex-row items-center gap-2">
-          <Text className="text-[15px] font-semibold text-navy">Baca Selengkapnya</Text>
-          <Ionicons name="arrow-forward" size={16} color={colors.navy} />
+          <Text className="font-sans-semibold text-[14px] text-ink">Baca Selengkapnya</Text>
+          <Ionicons name="arrow-forward" size={16} color={colors.ink} />
         </View>
       </View>
     </Pressable>
@@ -42,19 +47,19 @@ export function FeaturedEducationCard({ article, onPress }: FeaturedEducationCar
 function FeaturedArtwork() {
   if (EDUCATION_FEATURED_IMAGE) {
     return (
-      <Image
-        source={EDUCATION_FEATURED_IMAGE}
-        resizeMode="cover"
-        className="absolute bottom-0 right-0 top-0 w-[34%]"
-      />
+      <View className="absolute bottom-0 right-0 top-0 w-[32%] overflow-hidden">
+        <Image source={EDUCATION_FEATURED_IMAGE} resizeMode="cover" className="h-full w-full" />
+        <ChamferOverlay corner="br" color={colors.canvas} />
+      </View>
     );
   }
 
   return (
-    <View className="absolute bottom-0 right-0 top-0 w-[34%] items-center justify-center overflow-hidden">
-      <View className="h-48 w-48 rounded-full bg-line/40" />
-      <View className="absolute h-32 w-32 rounded-full bg-coral-soft" />
-      <Ionicons name="musical-notes" size={34} color={colors.navy} />
+    <View className="absolute bottom-0 right-0 top-0 w-[32%] items-center justify-center overflow-hidden bg-stage">
+      <View className="absolute -right-8 -top-8 h-32 w-32 border border-canvas/10" />
+      <View className="absolute -bottom-6 -left-4 h-20 w-20 border border-accent/30" />
+      <Ionicons name="musical-notes-outline" size={36} color={colors.canvas} />
+      <ChamferOverlay corner="br" color={colors.canvas} />
     </View>
   );
 }
