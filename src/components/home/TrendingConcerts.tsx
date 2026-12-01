@@ -1,7 +1,6 @@
 import { ScrollView } from 'react-native';
 
 import { ConcertCard, CONCERT_CARD_WIDTH } from '@/components/home/ConcertCard';
-import { trendingConcerts } from '@/data/concerts';
 import type { Concert } from '@/types/concert';
 
 const CARD_GAP = 14;
@@ -9,14 +8,11 @@ const CARD_GAP = 14;
 const LIST_EDGE_PADDING = 34;
 
 interface TrendingConcertsProps {
-  concerts?: Concert[];
+  concerts: Concert[];
   onPressConcert?: (concert: Concert) => void;
 }
 
-export function TrendingConcerts({
-  concerts = trendingConcerts,
-  onPressConcert,
-}: TrendingConcertsProps) {
+export function TrendingConcerts({ concerts, onPressConcert }: TrendingConcertsProps) {
   return (
     <ScrollView
       horizontal

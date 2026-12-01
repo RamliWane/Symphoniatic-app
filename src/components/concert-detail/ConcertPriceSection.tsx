@@ -7,10 +7,11 @@ import { formatIDR } from '@/utils/format';
 
 interface ConcertPriceSectionProps {
   priceFrom: number;
+  isClosed?: boolean;
   onBuy: () => void;
 }
 
-export function ConcertPriceSection({ priceFrom, onBuy }: ConcertPriceSectionProps) {
+export function ConcertPriceSection({ priceFrom, isClosed, onBuy }: ConcertPriceSectionProps) {
   return (
     <View className="mt-5 flex-row items-center justify-between gap-3 border-t border-hairline pt-5">
       <View className="flex-1">
@@ -22,14 +23,20 @@ export function ConcertPriceSection({ priceFrom, onBuy }: ConcertPriceSectionPro
         </Text>
       </View>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Beli tiket"
-        onPress={onBuy}
-        className="h-[52px] flex-row items-center gap-2 bg-accent px-5 active:bg-accent-hover">
-        <Text className="font-sans-semibold text-[15px] text-ink">Beli Tiket</Text>
-        <Ionicons name="arrow-forward" size={18} color={colors.ink} />
-      </Pressable>
+      {isClosed ? (
+        <View className="h-[52px] items-center justify-center border border-hairline bg-surface-muted px-5">
+          <Text className="font-sans-semibold text-[15px] text-ink-tertiary">Tiket Ditutup</Text>
+        </View>
+      ) : (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Beli tiket"
+          onPress={onBuy}
+          className="h-[52px] flex-row items-center gap-2 bg-accent px-5 active:bg-accent-hover">
+          <Text className="font-sans-semibold text-[15px] text-ink">Beli Tiket</Text>
+          <Ionicons name="arrow-forward" size={18} color={colors.ink} />
+        </Pressable>
+      )}
     </View>
   );
 }

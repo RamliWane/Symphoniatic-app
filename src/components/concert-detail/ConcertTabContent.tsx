@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 
 import { colors } from '@/constants/colors';
-import type { ConcertFaqItem, ConcertVenue } from '@/types/concert';
+import { tabularNums } from '@/constants/typography';
+import type { ConcertVenue, RundownItem } from '@/types/concert';
 import type { IoniconsName } from '@/types/genre';
 
 interface ConcertLocationTabProps {
@@ -15,11 +16,11 @@ const LOCATION_ROWS: { icon: IoniconsName; label: string }[] = [
   { icon: 'calendar-outline', label: 'TANGGAL' },
   { icon: 'time-outline', label: 'WAKTU' },
   { icon: 'location-outline', label: 'VENUE' },
-  { icon: 'map-outline', label: 'KOTA' },
+  { icon: 'map-outline', label: 'ALAMAT' },
 ];
 
 export function ConcertLocationTab({ date, time, venue }: ConcertLocationTabProps) {
-  const values = [date, time, venue.name, venue.city];
+  const values = [date, time, venue.name, venue.address || '-'];
 
   return (
     <View className="mt-8">
@@ -73,37 +74,38 @@ export function ConcertCategoryTab({ category }: ConcertCategoryTabProps) {
   );
 }
 
-interface ConcertFaqTabProps {
-  items: ConcertFaqItem[];
+interface ConcertRundownTabProps {
+  items: RundownItem[];
 }
 
-export function ConcertFaqTab({ items }: ConcertFaqTabProps) {
+export function ConcertRundownTab({ items }: ConcertRundownTabProps) {
   return (
     <View className="mt-8">
       <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
-        FAQ
+        Rundown Acara
       </Text>
 
-      <View className="mt-4 border border-hairline bg-surface">
-        {items.map((item, index) => (
-          <View key={item.id}>
-            {index > 0 && <View className="h-px bg-hairline" />}
-            <View className="p-4">
-              <View className="flex-row items-start gap-3">
-                <Text className="font-mono text-[11px] text-ink-secondary">
-                  {String(index + 1).padStart(2, '0')}
+      {items.length === 0 ? (
+        <Text className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
+          Rundown acara belum tersedia.
+        </Text>
+      ) : (
+        <View className="mt-4 border border-hairline bg-surface">
+          {items.map((item, index) => (
+            <View key={`${item.time}-${index}`}>
+              {index > 0 && <View className="h-px bg-hairline" />}
+              <View className="flex-row items-start gap-3 p-4">
+                <Text style={tabularNums} className="font-mono text-[13px] text-ink">
+                  {item.time}
                 </Text>
-                <Text className="flex-1 font-sans-semibold text-[15px] leading-5 text-ink">
-                  {item.question}
+                <Text className="flex-1 font-sans text-[15px] leading-5 text-ink-secondary">
+                  {item.activity}
                 </Text>
               </View>
-              <Text className="mt-2 pl-[26px] font-sans text-[14px] leading-[22px] text-ink-secondary">
-                {item.answer}
-              </Text>
             </View>
-          </View>
-        ))}
-      </View>
+          ))}
+        </View>
+      )}
     </View>
   );
 }

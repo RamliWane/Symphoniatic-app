@@ -8,6 +8,7 @@ import '@/global.css';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { colors } from '@/constants/colors';
+import { AuthProvider } from '@/lib/auth/provider';
 
 if (Platform.OS !== 'web') {
   SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -49,13 +50,15 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={appTheme}>
-      <AnimatedSplashOverlay />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.canvas },
-        }}
-      />
+      <AuthProvider>
+        <AnimatedSplashOverlay />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.canvas },
+          }}
+        />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

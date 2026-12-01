@@ -10,6 +10,19 @@ interface ConcertAboutProps {
 }
 
 export function ConcertAbout({ description, expanded, onToggle }: ConcertAboutProps) {
+  if (!description.trim()) {
+    return (
+      <View className="mt-8">
+        <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">
+          Tentang Konser
+        </Text>
+        <Text className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
+          Deskripsi konser belum tersedia.
+        </Text>
+      </View>
+    );
+  }
+
   return (
     <View className="mt-8">
       <Text className="font-display text-[24px] leading-[28px] tracking-[-0.03em] text-ink">

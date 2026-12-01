@@ -6,17 +6,17 @@ import { Alert, ScrollView, Share, View } from 'react-native';
 import { ConcertAbout } from '@/components/concert-detail/ConcertAbout';
 import { ConcertDetailTabs } from '@/components/concert-detail/ConcertDetailTabs';
 import { ConcertHero } from '@/components/concert-detail/ConcertHero';
-import { ConcertHighlights } from '@/components/concert-detail/ConcertHighlights';
 import { ConcertInfoPanel } from '@/components/concert-detail/ConcertInfoPanel';
 import { ConcertOverview } from '@/components/concert-detail/ConcertOverview';
 import { ConcertPriceSection } from '@/components/concert-detail/ConcertPriceSection';
 import {
   ConcertCategoryTab,
-  ConcertFaqTab,
   ConcertLocationTab,
+  ConcertRundownTab,
 } from '@/components/concert-detail/ConcertTabContent';
 import { StickyPurchaseBar } from '@/components/concert-detail/StickyPurchaseBar';
 import type { ConcertDetail, ConcertTab } from '@/types/concert';
+import { formatConcertDate, formatConcertDayTime } from '@/utils/format';
 
 interface ConcertDetailScreenProps {
   concert: ConcertDetail;
@@ -40,7 +40,7 @@ export default function ConcertDetailScreen({ concert }: ConcertDetailScreenProp
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `${concert.artist} · ${concert.tourName} · ${concert.date} · ${concert.venue.name}, ${concert.venue.city}`,
+        message: `${concert.artist} · ${concert.title} · ${formatConcertDate(concert.startsAt)} · ${concert.venue.name}`,
       });
     } catch {
       // Share sheet was dismissed or is unavailable on this platform.
@@ -71,44 +71,53 @@ export default function ConcertDetailScreen({ concert }: ConcertDetailScreenProp
         <View className="px-5">
           <ConcertOverview
             artist={concert.artist}
-            tourName={concert.tourName}
-            description={concert.description}
+            tourName={concert.title}
+            description={concert.subtitle}
           />
 
-          <ConcertInfoPanel date={concert.date} time={concert.time} venue={concert.venue} />
+          <ConcertInfoPanel
+            date={formatConcertDate(concert.startsAt)}
+            time={formatConcertDayTime(concert.startsAt)}
+            venue={concert.venue}
+          />
 
-          <ConcertPriceSection priceFrom={concert.priceFrom} onBuy={handleBuyTickets} />
+          <ConcertPriceSection
+            priceFrom={concert.priceFrom}
+            isClosed={concert.isClosed}
+            onBuy={handleBuyTickets}
+          />
         </View>
 
         <ConcertDetailTabs activeTab={activeTab} onChange={setActiveTab} />
 
         <View className="px-5">
           {activeTab === 'about' && (
-            <>
-              <ConcertAbout
-                description={concert.longDescription}
-                expanded={isDescriptionExpanded}
-                onToggle={() => setIsDescriptionExpanded((previous) => !previous)}
-              />
-              <ConcertHighlights highlights={concert.highlights} />
-            </>
+            <ConcertAbout
+              description={concert.description}
+              expanded={isDescriptionExpanded}
+              onToggle={() => setIsDescriptionExpanded((previous) => !previous)}
+            />
           )}
 
           {activeTab === 'location' && (
             <ConcertLocationTab
-              date={concert.date}
-              time={concert.time}
+              date={formatConcertDate(concert.startsAt)}
+              time={formatConcertDayTime(concert.startsAt)}
               venue={concert.venue}
             />
           )}
 
           {activeTab === 'category' && <ConcertCategoryTab category={concert.category} />}
 
-          {activeTab === 'faq' && <ConcertFaqTab items={concert.faq} />}
+          {activeTab === 'rundown' && <ConcertRundownTab items={concert.rundown} />}
         </View>
       </ScrollView>
 
-      <StickyPurchaseBar priceFrom={concert.priceFrom} onBuy={handleBuyTickets} />
+      <StickyPurchaseBar
+        priceFrom={concert.priceFrom}
+        isClosed={concert.isClosed}
+        onBuy={handleBuyTickets}
+      />
     </View>
   );
 }

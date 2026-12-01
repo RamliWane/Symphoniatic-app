@@ -6,7 +6,7 @@ const TABS: { id: ConcertTab; label: string }[] = [
   { id: 'about', label: 'Tentang' },
   { id: 'location', label: 'Lokasi' },
   { id: 'category', label: 'Kategori' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'rundown', label: 'Rundown' },
 ];
 
 interface ConcertDetailTabsProps {

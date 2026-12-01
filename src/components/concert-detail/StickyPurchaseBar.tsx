@@ -8,10 +8,11 @@ import { formatIDR } from '@/utils/format';
 
 interface StickyPurchaseBarProps {
   priceFrom: number;
+  isClosed?: boolean;
   onBuy: () => void;
 }
 
-export function StickyPurchaseBar({ priceFrom, onBuy }: StickyPurchaseBarProps) {
+export function StickyPurchaseBar({ priceFrom, isClosed, onBuy }: StickyPurchaseBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -31,14 +32,20 @@ export function StickyPurchaseBar({ priceFrom, onBuy }: StickyPurchaseBarProps) 
           </View>
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Beli tiket"
-          onPress={onBuy}
-          className="h-12 flex-row items-center gap-1.5 bg-accent px-4 active:bg-accent-hover">
-          <Text className="font-sans-semibold text-[14px] text-ink">Beli Tiket</Text>
-          <Ionicons name="arrow-forward" size={16} color={colors.ink} />
-        </Pressable>
+        {isClosed ? (
+          <View className="h-12 items-center justify-center border border-hairline bg-surface-muted px-4">
+            <Text className="font-sans-semibold text-[14px] text-ink-tertiary">Tiket Ditutup</Text>
+          </View>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Beli tiket"
+            onPress={onBuy}
+            className="h-12 flex-row items-center gap-1.5 bg-accent px-4 active:bg-accent-hover">
+            <Text className="font-sans-semibold text-[14px] text-ink">Beli Tiket</Text>
+            <Ionicons name="arrow-forward" size={16} color={colors.ink} />
+          </Pressable>
+        )}
       </View>
     </View>
   );

@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { ChamferOverlay } from '@/components/common/ChamferOverlay';
+import { ConcertPoster } from '@/components/common/ConcertPoster';
 import { colors } from '@/constants/colors';
 import { tabularNums } from '@/constants/typography';
-import { formatIDR } from '@/utils/format';
+import { formatConcertDate, formatConcertTime, formatIDR } from '@/utils/format';
 import type { Concert } from '@/types/concert';
 
 interface RecommendedConcertCardProps {
@@ -16,20 +17,23 @@ export function RecommendedConcertCard({ concert, onPress }: RecommendedConcertC
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Buka detail ${concert.artist}`}
+      accessibilityLabel={`Buka detail ${concert.title}`}
       onPress={onPress}
       className="flex-row items-center gap-3 border border-hairline bg-surface p-3 active:bg-surface-muted">
       <RecommendedArtwork concert={concert} />
 
       <View className="flex-1">
         <Text numberOfLines={2} className="font-sans-bold text-[16px] leading-[21px] text-ink">
+          {concert.title}
+        </Text>
+        <Text numberOfLines={1} className="mt-0.5 font-sans text-[12px] text-ink-secondary">
           {concert.artist}
         </Text>
 
-        <View className="mt-2 gap-1">
+        <View className="mt-1.5 gap-1">
           <MetaRow
             icon="calendar-outline"
-            text={`${concert.date} · ${concert.time ?? '19.00 WIB'}`}
+            text={`${formatConcertDate(concert.startsAt)} · ${formatConcertTime(concert.startsAt)}`}
           />
           <MetaRow icon="location-outline" text={concert.venue} />
         </View>
@@ -58,20 +62,17 @@ function MetaRow({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: s
 }
 
 function RecommendedArtwork({ concert }: { concert: Concert }) {
-  if (concert.image) {
-    return (
-      <View className="relative h-[112px] w-24 overflow-hidden">
-        <Image source={concert.image} resizeMode="cover" className="h-full w-full" />
-        <ChamferOverlay corner="br" color={colors.surface} />
-      </View>
-    );
-  }
-
   return (
-    <View className="relative h-[112px] w-24 items-center justify-center overflow-hidden bg-surface-muted">
-      <View className="absolute -right-4 -top-4 h-16 w-16 border border-ink/10" />
-      <Ionicons name="musical-notes-outline" size={28} color={colors.inkTertiary} />
+    <ConcertPoster
+      uri={concert.posterUrl}
+      style={{ height: 112, width: 96 }}
+      fallback={
+        <View className="h-full w-full items-center justify-center bg-surface-muted">
+          <View className="absolute -right-4 -top-4 h-16 w-16 border border-ink/10" />
+          <Ionicons name="musical-notes-outline" size={28} color={colors.inkTertiary} />
+        </View>
+      }>
       <ChamferOverlay corner="br" color={colors.surface} />
-    </View>
+    </ConcertPoster>
   );
 }

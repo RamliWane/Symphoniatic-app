@@ -38,7 +38,9 @@ export function ConcertInfoPanel({ date, time, venue }: ConcertInfoPanelProps) {
         <Text numberOfLines={2} className="mt-2 font-sans-semibold text-[15px] leading-5 text-ink">
           {venue.name}
         </Text>
-        <Text className="mt-0.5 font-sans text-[12px] text-ink-secondary">{venue.city}</Text>
+        <Text numberOfLines={1} className="mt-0.5 font-sans text-[12px] text-ink-secondary">
+          {venue.address}
+        </Text>
       </View>
     </View>
   );

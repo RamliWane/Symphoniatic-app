@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { ChamferOverlay } from '@/components/common/ChamferOverlay';
+import { ConcertPoster } from '@/components/common/ConcertPoster';
 import { colors } from '@/constants/colors';
 import { tabularNums } from '@/constants/typography';
-import { formatIDR } from '@/utils/format';
+import { formatConcertDate, formatConcertTime, formatIDR } from '@/utils/format';
 import type { Concert } from '@/types/concert';
 
 interface FeaturedConcertCardProps {
@@ -17,7 +18,7 @@ export function FeaturedConcertCard({ concert, width, onPress }: FeaturedConcert
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Buka detail ${concert.artist}`}
+      accessibilityLabel={`Buka detail ${concert.title}`}
       onPress={onPress}
       style={{ width }}
       className="overflow-hidden border border-hairline bg-surface active:bg-surface-muted">
@@ -26,21 +27,29 @@ export function FeaturedConcertCard({ concert, width, onPress }: FeaturedConcert
 
         <View className="flex-1 justify-between p-4">
           <View>
-            <View className="self-start bg-accent px-2.5 py-1">
-              <Text className="font-sans-bold text-[10px] tracking-[0.08em] text-ink">AKTIF</Text>
+            <View
+              className={`self-start px-2.5 py-1 ${
+                concert.isClosed ? 'bg-stage' : 'bg-accent'
+              }`}>
+              <Text
+                className={`font-sans-bold text-[10px] tracking-[0.08em] ${
+                  concert.isClosed ? 'text-canvas' : 'text-ink'
+                }`}>
+                {concert.isClosed ? 'DITUTUP' : 'AKTIF'}
+              </Text>
             </View>
 
             <Text numberOfLines={2} className="mt-2.5 font-display text-[20px] leading-[24px] tracking-[-0.03em] text-ink">
-              {concert.artist}
+              {concert.title}
             </Text>
             <Text numberOfLines={1} className="mt-0.5 font-sans-medium text-[13px] text-ink-secondary">
-              {concert.tourName}
+              {concert.artist}
             </Text>
 
             <View className="mt-3 gap-1.5">
               <MetaRow
                 icon="calendar-outline"
-                text={`${concert.date} · ${concert.time ?? '19.00 WIB'}`}
+                text={`${formatConcertDate(concert.startsAt)} · ${formatConcertTime(concert.startsAt)}`}
               />
               <MetaRow icon="location-outline" text={concert.venue} />
             </View>
@@ -76,21 +85,18 @@ function MetaRow({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: s
 }
 
 function FeaturedArtwork({ concert }: { concert: Concert }) {
-  if (concert.image) {
-    return (
-      <View className="relative h-full w-[40%] overflow-hidden">
-        <Image source={concert.image} resizeMode="cover" className="h-full w-full" />
-        <ChamferOverlay corner="br" color={colors.surface} />
-      </View>
-    );
-  }
-
   return (
-    <View className="relative h-full w-[40%] items-center justify-center overflow-hidden bg-stage">
-      <View className="absolute -left-8 -top-8 h-32 w-32 border border-canvas/10" />
-      <View className="absolute -bottom-6 -right-6 h-24 w-24 border border-accent/30" />
-      <Ionicons name="mic-outline" size={40} color={colors.canvas} />
+    <ConcertPoster
+      uri={concert.posterUrl}
+      style={{ height: '100%', width: '40%' }}
+      fallback={
+        <View className="h-full w-full items-center justify-center bg-stage">
+          <View className="absolute -left-8 -top-8 h-32 w-32 border border-canvas/10" />
+          <View className="absolute -bottom-6 -right-6 h-24 w-24 border border-accent/30" />
+          <Ionicons name="mic-outline" size={40} color={colors.canvas} />
+        </View>
+      }>
       <ChamferOverlay corner="br" color={colors.surface} />
-    </View>
+    </ConcertPoster>
   );
 }

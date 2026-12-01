@@ -24,9 +24,11 @@ export function ConcertOverview({ artist, tourName, description }: ConcertOvervi
         {tourName}
       </Text>
 
-      <Text className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
-        {description}
-      </Text>
+      {description ? (
+        <Text className="mt-3 font-sans text-[16px] leading-[26px] text-ink-secondary">
+          {description}
+        </Text>
+      ) : null}
 
       <View className="mt-4 h-px bg-hairline" />
     </View>
